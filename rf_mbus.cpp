@@ -73,8 +73,7 @@ uint8_t rf_mbus::start(bool force) {
 WMbusFrame rf_mbus::get_frame() {
   // ToDo: Add CRC removal for Frame B
   uint8_t len_without_crc = crcRemove(this->MBpacket, packetSize(this->MBpacket[0]));
-  std::vector<unsigned char> frame(this->MBpacket, this->MBpacket + len_without_crc);
-  this->returnFrame.frame = frame;
+  this->returnFrame.frame.assign(this->MBpacket, this->MBpacket + len_without_crc);
   return this->returnFrame;
 }
 
